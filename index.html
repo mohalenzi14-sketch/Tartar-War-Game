@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚔️ حرب التتار - Tartar War</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- شاشة البداية -->
+        <div class="screen" id="startScreen">
+            <div class="start-content">
+                <h1 class="title">⚔️ حرب التتار</h1>
+                <p class="subtitle">Tartar War - لعبة استراتيجية حربية</p>
+                <div class="start-buttons">
+                    <button class="btn btn-primary" onclick="startNewGame()">🎮 لعبة جديدة</button>
+                    <button class="btn btn-secondary" onclick="showInstructions()">📖 التعليمات</button>
+                    <button class="btn btn-secondary" onclick="loadGame()">💾 تحميل اللعبة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة اللعبة الرئيسية -->
+        <div class="screen" id="gameScreen" style="display:none;">
+            <div class="game-header">
+                <h2>⚔️ حرب التتار</h2>
+                <div class="player-info">
+                    <div class="info-box">
+                        <span class="label">👑 الاسم:</span>
+                        <span id="playerName">السلطان العظيم</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="label">📊 المستوى:</span>
+                        <span id="playerLevel">1</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="label">⭐ النقاط:</span>
+                        <span id="playerPoints">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <!-- الموارد -->
+                <div class="resources-section">
+                    <h3>📦 الموارد</h3>
+                    <div class="resources-grid">
+                        <div class="resource-item">
+                            <span class="icon">💰</span>
+                            <span class="name">الذهب</span>
+                            <span class="value" id="gold">5000</span>
+                            <span class="rate" id="goldRate">+50/ثا</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="icon">🌾</span>
+                            <span class="name">الحبوب</span>
+                            <span class="value" id="grain">3000</span>
+                            <span class="rate" id="grainRate">+30/ثا</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="icon">⚙️</span>
+                            <span class="name">الحديد</span>
+                            <span class="value" id="iron">2000</span>
+                            <span class="rate" id="ironRate">+20/ثا</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="icon">🛡️</span>
+                            <span class="name">الدفاعات</span>
+                            <span class="value" id="defense">100</span>
+                            <span class="rate" id="defenseRate">قوة الحماية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-main">
+                    <!-- الجيش -->
+                    <div class="army-section">
+                        <h3>⚔️ جيشك</h3>
+                        <div class="army-grid" id="armyGrid"></div>
+                        <button class="btn btn-secondary" onclick="showArmyTraining()">🏋️ تدريب الجنود</button>
+                    </div>
+
+                    <!-- الحصن -->
+                    <div class="fortress-section">
+                        <h3>🏰 الحصن</h3>
+                        <div class="fortress-visual">
+                            <div class="fortress" id="fortressVisual">🏰</div>
+                            <div class="fortress-stats">
+                                <p>الصحة: <span id="fortressHealth">100</span>%</p>
+                                <p>الدفاع: <span id="fortressDefense">50</span></p>
+                                <button class="btn btn-small" onclick="upgradeFortress()">🔧 ترقية الحصن</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الخريطة والأعداء -->
+                    <div class="map-section">
+                        <h3>🗺️ الخريطة</h3>
+                        <div class="map-grid" id="mapGrid"></div>
+                        <button class="btn btn-secondary" onclick="scanEnemies()">🔍 البحث عن الأعداء</button>
+                    </div>
+                </div>
+
+                <!-- الإجراءات -->
+                <div class="actions-section">
+                    <h3>⚡ الإجراءات</h3>
+                    <div class="actions-buttons">
+                        <button class="btn btn-action" onclick="attackEnemy()">⚔️ هجوم</button>
+                        <button class="btn btn-action" onclick="defendFortress()">🛡️ دفاع</button>
+                        <button class="btn btn-action" onclick="buildDefense()">🔨 بناء دفاع</button>
+                        <button class="btn btn-action" onclick="trainingCenter()">🏋️ مركز التدريب</button>
+                        <button class="btn btn-action" onclick="spyOnEnemy()">🕵️ التجسس</button>
+                        <button class="btn btn-action" onclick="makeAlliance()">🤝 تحالف</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-footer">
+                <button class="btn btn-secondary" onclick="saveGame()">💾 حفظ</button>
+                <button class="btn btn-secondary" onclick="showStats()">📊 الإحصائيات</button>
+                <button class="btn btn-danger" onclick="returnToStart()">🔙 الرئيسية</button>
+            </div>
+        </div>
+
+        <!-- نوافذ منفصلة -->
+        <div class="modal" id="armyModal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('armyModal')">&times;</span>
+                <h2>🏋️ تدريب الجنود</h2>
+                <div class="training-options" id="trainingOptions"></div>
+            </div>
+        </div>
+
+        <div class="modal" id="battleModal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('battleModal')">&times;</span>
+                <h2>⚔️ معركة</h2>
+                <div id="battleInfo"></div>
+                <div class="battle-actions">
+                    <button class="btn btn-primary" onclick="executeBattle()">⚔️ هجوم</button>
+                    <button class="btn btn-secondary" onclick="retreat()">🏃 انسحاب</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="statsModal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('statsModal')">&times;</span>
+                <h2>📊 الإحصائيات</h2>
+                <div id="statsContent"></div>
+            </div>
+        </div>
+
+        <div class="modal" id="instructionsModal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('instructionsModal')">&times;</span>
+                <h2>📖 التعليمات</h2>
+                <div class="instructions-text" id="instructionsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
